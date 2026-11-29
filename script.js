@@ -18,63 +18,63 @@ const LETTER = {
 const SONGS = [
   {
     title: "Reyna Pepiada",
-    mood: "Una melodía tranquila para empezar",
+    mood: "Por tus besos mataria",
     src: "./music/alv.mp3",
     cover: "./img/alv.png",
     color: "#60a5fa" // Azul cielo
   },
   {
     title: "Amor de siempre",
-    mood: "Cálida y especial como las estrellas",
+    mood: "Tu eres mi sueño",
     src: "./music/cuco.mp3",
     cover: "./img/cuco.png",
     color: "#fb248f" // Dorado cálido
   },
   {
     title: "Stand by me",
-    mood: "Suave para caer en la noche",
+    mood: "Solo quedate a mi lado",
     src: "./music/que.mp3",
     cover: "./img/que.png",
     color: "#f5f0fae8" // Lila nocturno
   },
   {
     title: "Lo que siento",
-    mood: "Ligera y bonita de escuchar",
+    mood: "Esto y mas siento por ti",
     src: "./music/loque.mp3",
     cover: "./img/loque.png",
     color: "#a031c2" // Verde menta
   },
    {
     title: "Come back",
-    mood: "Ligera y bonita de escuchar",
+    mood: "Dejame ser tu tonto",
     src: "./music/come.mp3",
     cover: "./img/come.png",
     color: "#33b85b" // Verde menta
   },
   {
     title: "Can't help falling in love",
-    mood: "Ligera y bonita de escuchar",
+    mood: "No puedo evitar enamorarme de ti",
     src: "./music/elvi.mp3",
     cover: "./img/elvi.png",
     color: "#c2da3c" // Verde menta
   },
    {
     title: "Can't Take My Eyes Off You",
-    mood: "Ligera y bonita de escuchar",
+    mood: "No puedo dejar de mirarte",
     src: "./music/eyes.mp3",
     cover: "./img/eyes.png",
     color: "#08bdeb" // Verde menta
   },
   {
     title: "Risk it all ",
-    mood: "Ligera y bonita de escuchar",
+    mood: "No hay nada que no haria por ti",
     src: "./music/bru.mp3",
     cover: "./img/bru.png",
     color: "#fa0e0e" // Verde menta
   },
   {
     title: "Enculado ",
-    mood: "Ligera y bonita de escuchar",
+    mood: "Ninguna brilla tanto como tu",
     src: "./music/yuku.mp3",
     cover: "./img/yuku.png",
     color: "#0e3b0a" // Verde menta
