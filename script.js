@@ -50,6 +50,34 @@ const SONGS = [
     src: "./music/come.mp3",
     cover: "./img/come.png",
     color: "#33b85b" // Verde menta
+  },
+  {
+    title: "Can't help falling in love",
+    mood: "Ligera y bonita de escuchar",
+    src: "./music/elvi.mp3",
+    cover: "./img/elvi.png",
+    color: "#c2da3c" // Verde menta
+  },
+   {
+    title: "Can't Take My Eyes Off You",
+    mood: "Ligera y bonita de escuchar",
+    src: "./music/eyes.mp3",
+    cover: "./img/eyes.png",
+    color: "#08bdeb" // Verde menta
+  },
+  {
+    title: "Risk it all ",
+    mood: "Ligera y bonita de escuchar",
+    src: "./music/bru.mp3",
+    cover: "./img/bru.png",
+    color: "#fa0e0e" // Verde menta
+  },
+  {
+    title: "Enculado ",
+    mood: "Ligera y bonita de escuchar",
+    src: "./music/yuku.mp3",
+    cover: "./img/yuku.png",
+    color: "#0e3b0a" // Verde menta
   }
 ];
 
