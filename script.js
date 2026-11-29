@@ -78,6 +78,27 @@ const SONGS = [
     src: "./music/yuku.mp3",
     cover: "./img/yuku.png",
     color: "#0e3b0a" // Verde menta
+  },
+   {
+    title: "Melting",
+    mood: "Tienes unos ojos que parecen perlas brillantes",
+    src: "./music/kali.mp3",
+    cover: "./img/kali.png",
+    color: "#f5a209" // Verde menta
+  },
+   {
+    title: "put your head on my shoulder",
+    mood: "Recarga tu cabeza en mi hombro",
+    src: "./music/put.mp3",
+    cover: "./img/put.png",
+    color: "#5f00f7af" // Verde menta
+  },
+    {
+    title: "¿Hasta Dónde Te Quiero?",
+    mood: "Hasta donde tus ojos no ven",
+    src: "./music/hasta.mp3",
+    cover: "./img/hasta.png",
+    color: "rgb(170, 34, 34)" // Verde menta
   }
 ];
 
