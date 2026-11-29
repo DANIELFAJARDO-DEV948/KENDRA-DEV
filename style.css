@@ -1,0 +1,378 @@
+:root {
+  --song-color: #60a5fa; /* Cambia automáticamente con cada canción */
+  --night-deep: #071126;
+  --night-mid: #0f244c;
+  --night-light: #1b3b73;
+  --card-bg: rgba(10, 22, 48, 0.78);
+  --text-main: #f4f7ff;
+  --text-soft: #b8c7e6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: var(--text-main);
+  background: radial-gradient(circle at 20% 15%, var(--night-light) 0%, var(--night-mid) 48%, var(--night-deep) 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* --- Pequeñas estrellas estilo noche estrellada --- */
+.starry-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff9db;
+  box-shadow: 0 0 6px rgba(255, 246, 196, 0.85);
+  animation: twinkle var(--dur, 4s) ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+/* --- Tarjeta principal del reproductor --- */
+.player-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 410px;
+}
+
+.music-player {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, var(--song-color) 45%, rgba(255, 255, 255, 0.14));
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.55),
+    0 0 32px color-mix(in srgb, var(--song-color) 28%, transparent);
+  transition: border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.player-header {
+  margin-bottom: 16px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.badge {
+  font-size: 0.68rem;
+  letter-spacing: 1.6px;
+  font-weight: 600;
+  color: var(--song-color);
+  transition: color 0.4s ease;
+}
+
+.letter-btn {
+  background: color-mix(in srgb, var(--song-color) 18%, rgba(255, 255, 255, 0.08));
+  color: var(--text-main);
+  border: 1px solid color-mix(in srgb, var(--song-color) 50%, transparent);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.letter-btn:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--song-color) 30%, rgba(255, 255, 255, 0.12));
+}
+
+.player-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.song-mood {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  margin-top: 4px;
+}
+
+/* --- Escenario con disco giratorio --- */
+.stage-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #060d1c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bg-artwork {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  filter: blur(8px) saturate(1.2);
+  transform: scale(1.1);
+  transition: background-image 0.5s ease;
+}
+
+.glow-ring {
+  position: absolute;
+  width: 214px;
+  height: 214px;
+  border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--song-color) 55%, transparent);
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--song-color) 55%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--song-color) 30%, transparent);
+  transition: border-color 0.45s ease, box-shadow 0.45s ease;
+  z-index: 1;
+}
+
+.vinyl-disc {
+  position: relative;
+  z-index: 2;
+  width: 192px;
+  height: 192px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #111318 0px,
+    #111318 3px,
+    #232834 4px,
+    #0e1015 5px
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
+  animation: spinDisc 7s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-disc.spinning {
+  animation-play-state: running;
+}
+
+.vinyl-cover {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--song-color);
+  transition: border-color 0.45s ease;
+}
+
+.vinyl-center {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e6eefc;
+  border: 2px solid #161b26;
+  z-index: 3;
+}
+
+@keyframes spinDisc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --- Carta incluida --- */
+.letter-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 11, 24, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.letter-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letter-card {
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  background: #f8f5ec;
+  color: #1c2536;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.close-btn {
+  float: right;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #e2ddd0;
+  color: #1c2536;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.letter-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  padding-right: 32px;
+}
+
+.letter-content p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.letter-sign {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* --- Línea de tiempo y botones --- */
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 0.74rem;
+  color: var(--text-soft);
+}
+
+input[type="range"] {
+  flex: 1;
+  accent-color: var(--song-color);
+  cursor: pointer;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin-top: 14px;
+}
+
+.ctrl-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-main);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.25s ease;
+}
+
+.ctrl-btn:hover {
+  transform: scale(1.07);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.play-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+  background: var(--song-color);
+  color: #061024;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--song-color) 65%, transparent);
+  transition: transform 0.2s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.play-btn:hover {
+  transform: scale(1.08);
+}
+
+/* --- Lista de canciones --- */
+.tracklist {
+  list-style: none;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 0.84rem;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.track-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.track-item.active {
+  background: color-mix(in srgb, var(--song-color) 18%, rgba(255, 255, 255, 0.06));
+  border-color: color-mix(in srgb, var(--song-color) 55%, transparent);
+  font-weight: 500;
+}
+
+.track-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

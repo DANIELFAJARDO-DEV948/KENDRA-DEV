@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noche Estrellada ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Fondo con pequeñas estrellas estilo noche estrellada -->
+  <div class="starry-sky" id="starrySky" aria-hidden="true"></div>
+
+  <main class="player-wrapper">
+    <section class="music-player" id="musicPlayer">
+      <!-- Encabezado y botón de carta -->
+      <header class="player-header">
+        <div class="header-row">
+          <span class="badge">REPRODUCTOR</span>
+          <button id="openLetterBtn" class="letter-btn" type="button">
+            💌 Leer carta
+          </button>
+        </div>
+        <h1 id="songTitle">Cargando canción...</h1>
+        <p id="songMood" class="song-mood">Tu noche estrellada</p>
+      </header>
+
+      <!-- Escenario del disco giratorio -->
+      <div class="stage-box" id="stageBox">
+        <div class="bg-artwork" id="bgArtwork"></div>
+        <div class="glow-ring" id="glowRing"></div>
+
+        <!-- Vinilo central que gira al sonar la música -->
+        <div class="vinyl-disc" id="vinylDisc">
+          <div class="vinyl-rings"></div>
+          <img src="./img/portada1.jpg" alt="Portada de la canción" class="vinyl-cover" id="vinylCover">
+          <span class="vinyl-center"></span>
+        </div>
+
+        <!-- Carta incluida en el código -->
+        <div class="letter-modal" id="letterModal" aria-hidden="true">
+          <div class="letter-card">
+            <button id="closeLetterBtn" class="close-btn" type="button" aria-label="Cerrar carta">✕</button>
+            <h2 id="letterHeading"></h2>
+            <div id="letterContent" class="letter-content"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div class="timeline">
+        <span id="currentTime">00:00</span>
+        <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1">
+        <span id="totalTime">00:00</span>
+      </div>
+
+      <!-- Controles principales -->
+      <div class="controls">
+        <button id="prevBtn" class="ctrl-btn" type="button" aria-label="Canción anterior">⏮</button>
+        <button id="playBtn" class="play-btn" type="button" aria-label="Reproducir o pausar">▶</button>
+        <button id="nextBtn" class="ctrl-btn" type="button" aria-label="Siguiente canción">⏭</button>
+      </div>
+
+      <!-- Lista rápida de canciones -->
+      <ul class="tracklist" id="tracklist"></ul>
+    </section>
+  </main>
+
+  <audio id="audioEl"></audio>
+  <script src="./script.js"></script>
+</body>
+</html>
